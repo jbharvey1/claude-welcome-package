@@ -1,0 +1,682 @@
+# Claude Code — Welcome Package
+
+> Your cheat sheet for getting productive fast. The good stuff is up front — skip to the reference section at the bottom if you need the basics.
+
+---
+
+### Start With a Mission
+
+The best way to learn AI is to use Claude on an initial small, achievable project. Mine was coding tools for a game (Path of Exile) — which ended up requiring web scraping, UI development, database storage, and REST API integration. Claude did it all, but the key was having a concrete goal. Pick something you actually want to build — a dashboard, a CLI tool, a personal website, a data pipeline — and let Claude help you get there. You'll learn more in one real project than in a hundred tutorials.
+
+**DO THIS RIGHT NOW:** Open Claude Code and type:
+
+> Build me a markdown report on the top 20 things
+> to do when you're first learning Claude Code.
+> Save it to a file and open it.
+
+That's it. Watch what happens. Claude will research, write, format, and save a report — no setup, no config. That's the workflow. Now imagine doing that for anything you care about.
+
+---
+
+## Part 1: Getting Started (The 2-Minute Version)
+
+Claude Code is an AI coding assistant — CLI, desktop app, VS Code/JetBrains extensions, and web (claude.ai/code). All the same Claude.
+
+**First thing to do:**
+
+```bash
+claude
+/init
+```
+
+This generates a `CLAUDE.md` for your project — Claude's persistent memory of your build commands, test instructions, and conventions. Everything builds on this.
+
+### Why Markdown Is the Universal Language
+
+If there's one format to invest in, it's Markdown. Claude Code thinks in Markdown. CLAUDE.md files are Markdown. Custom commands are Markdown. Skills are Markdown. Your notes, your docs, your reports — Markdown.
+
+Think of Markdown as pieces of information that Claude's brain can exchange with yours. It's the universal AI-to-human data layer. You write instructions in Markdown, Claude reads them. Claude writes reports in Markdown, you read them. Commands, skills, memory files, CLAUDE.md, notes, documentation — all Markdown. Both sides speak it natively.
+
+And it's plain text, so it diffs cleanly in git, renders beautifully in browsers (GitHub, Obsidian, Brave with a viewer extension), converts to PDF/HTML/PPTX with simple tools, and costs zero tokens for formatting overhead. It's human-readable raw and gorgeous rendered. Every tool in the ecosystem speaks it — your editor, your terminal, your AI, your wiki, your CI pipeline.
+
+The entire Claude Code workflow is built on this one format, and that's not an accident — it's the glue that makes everything composable. Your command is a `.md` file. Your skill is a `.md` file. Your project memory is a `.md` file. Your report output is Markdown. The barrier between "thing I wrote for Claude" and "thing I read from Claude" disappears completely.
+
+If you're coming from Google Docs or Notion, the switch might feel spartan. Give it a week. You'll never go back.
+
+---
+
+**Pick a home directory** and always launch Claude from there — something like `~/ai` or `c:\ai`. This gives Claude a consistent working directory where your CLAUDE.md, memory, custom commands, and project files all live. It sounds trivial, but it eliminates a whole class of "wrong directory" problems and makes your CLAUDE.md instructions reliable.
+
+**The 6 things to know immediately:**
+
+1. **`Shift+Tab`** — cycles permission modes (default → acceptEdits → plan → auto). Your most-used shortcut.
+2. **`/plan`** — enter read-only mode where Claude explores but can't edit. Use for complex or risky work.
+3. **`/compact`** — compress conversation when context fills up. Use it proactively.
+4. **`Esc+Esc`** — rewind to any earlier point. Your undo button.
+5. **`/btw`** — ask a quick side question without derailing your main task. Claude answers and gets right back to what it was doing.
+6. **Custom commands** — create `~/.claude/commands/review.md` and you get `/review`. One file = one command.
+
+---
+
+## Part 2: Interesting "Custom" Tools Built
+
+These are tools I've built for my own Claude Code workflow. The code isn't public (yet), but they might give you ideas — or reach out if you want to know more.
+
+**MCP Servers:**
+
+- **VectorVault** — Semantic + keyword search across Obsidian vault and OneDrive
+- **WezTerm MCP** — Control terminal panes, run commands, capture output
+- **VS Code MCP** — Execute editor commands, get diagnostics, rename symbols
+- **Playwright** — Browser automation, screenshots, page extraction, E2E tests
+- **Context7** — Up-to-date docs and code examples for any library/framework
+- **GitHub** — Full GitHub API: repos, issues, PRs, workflows, code search
+
+**CLI Tools:**
+
+- **1pw.py** — 1Password wrapper: list, search, get secrets programmatically
+- **discord.py** — Send messages and files to Discord channels or DMs
+- **imessage.py** — Send iMessages via Mac relay over SSH
+- **md2pdf.py** — Markdown to styled PDF with Mermaid diagrams and syntax highlighting
+- **nb2.py** — Generate AI infographics from text prompts (Gemini image gen)
+
+**Interested?** Reach out: jbharvey@gmail.com
+
+---
+
+## Part 3: Power-User Patterns
+
+Patterns from daily Claude Code use that go beyond the basics. Each section includes ready-to-copy commands and configs.
+
+---
+
+### Second-Brain AI Layer
+
+If you use Obsidian (or any markdown-based notes system), Claude Code can become an active thinking partner — not just a coding tool. These commands turn a static vault into an AI-powered second brain.
+
+The idea: create slash commands that point Claude at your notes and ask it to find patterns, generate ideas, and surface things you've forgotten.
+
+**The Commands:**
+
+**`/today`** — Generate a prioritized plan for today from your notes:
+```markdown
+// ~/.claude/commands/today.md
+Read my notes vault and generate a prioritized plan for today.
+
+1. Check recent daily notes for carryover tasks and ongoing priorities
+2. Scan project notes for active projects and deadlines
+
+Generate:
+- **Must do** — critical tasks based on stated priorities
+- **Should do** — important but not urgent
+- **Could do** — nice to have if time allows
+```
+
+**`/ideas`** — Generate fresh ideas from patterns in your notes:
+```markdown
+// ~/.claude/commands/ideas.md
+Scan my notes vault for emerging patterns and generate fresh ideas.
+
+1. Read across all folders — projects, notes, daily notes
+2. Look for recurring themes, interests, and patterns
+
+Generate ideas in these categories:
+- **Tools to build** — software or automations suggested by pain points
+- **Things to investigate** — topics that keep appearing
+- **Things to write** — essays or guides that would tie together scattered ideas
+- **Experiments to try** — small experiments suggested by your notes
+
+Reference the specific notes that inspired each idea.
+```
+
+**`/drift`** — Surface what you're unconsciously drawn to:
+```markdown
+// ~/.claude/commands/drift.md
+Scan my notes vault for recurring themes that appear across unrelated notes.
+
+Look for:
+- **Recurring themes** — ideas that keep appearing without a clear thread
+- **Recurring questions** — questions asked in different contexts
+- **Subconscious patterns** — things I seem drawn to without naming them
+- **Emerging interests** — topics getting more mentions over time
+- **Interpretation** — what these patterns might mean
+
+Focus on patterns that span UNRELATED notes — not obvious topic clusters.
+```
+
+**`/ghost`** — Answer a question in your voice:
+```markdown
+// ~/.claude/commands/ghost.md
+Based on my notes vault, answer this question the way I would: "$ARGUMENTS"
+
+1. Read my notes to understand my voice, opinions, and stated beliefs
+2. Look at how I phrase things
+
+Write a response that:
+- Uses my voice and perspective, not a generic AI tone
+- References specific notes where relevant
+- Reflects my actual stated beliefs
+- Flags if my notes don't contain enough context to answer confidently
+```
+
+**`/graduate`** — Promote half-formed ideas into standalone notes:
+```markdown
+// ~/.claude/commands/graduate.md
+Scan my daily notes from the past 14 days. Find ideas that deserve
+their own standalone note.
+
+Look for:
+- Half-formed thoughts that have potential
+- Ideas mentioned more than once across different days
+- Questions that were asked but never answered
+- Observations that could become a full note
+
+For each idea worth graduating:
+1. Create a new note with the core claim or question
+2. Add context — where and when this idea first appeared
+3. Add connections to related notes
+```
+
+**More command ideas in this pattern:**
+- **`/context`** — Snapshot of active projects, recent notes, priorities
+- **`/closeday`** — End-of-day review: summarize progress, learnings, carry-overs
+- **`/connect <A> <B>`** — Find connections between two topics through your notes
+- **`/emerge`** — Map note clusters ready to become a project or essay
+- **`/challenge <topic>`** — Stress-test your thinking: contradictions, blind spots
+- **`/trace <idea>`** — Trace the evolution of an idea through your notes over time
+- **`/schedule`** — Suggest how to allocate your week based on projects and priorities
+
+**How to adapt these:** Replace the vault path with wherever your notes live. The commands work with any folder of markdown files — Obsidian, Logseq, plain directories, whatever. The key insight is that Claude can read hundreds of notes and find patterns a human would miss.
+
+---
+
+### The Feedback Memory System
+
+Claude's auto-memory learns things over time, but it's unstructured. This pattern gives you a deliberate, organized way to teach Claude your hard-won lessons — the rules that came from mistakes.
+
+**The schema:** Each lesson is a small markdown file with YAML frontmatter:
+
+```markdown
+// ~/.claude/projects/<project>/memory/feedback_no_mock_db.md
+---
+name: Never Mock the Database in Integration Tests
+description: Integration tests must hit a real database, not mocks
+type: feedback
+---
+
+Integration tests must use a real database connection, never mocks.
+
+**Why:** Mocked tests passed but a production migration failed —
+mock/prod divergence masked the bug.
+
+**How to apply:** When writing tests in `tests/integration/`, always
+use the test database fixture. Reserve mocks for unit tests only.
+```
+
+**The structure:**
+- **Rule** — what to do (or not do)
+- **Why** — the incident or reasoning behind the rule (so Claude can judge edge cases)
+- **How to apply** — concrete, actionable guidance
+
+**The index:** Maintain a `MEMORY.md` that lists all entries with one-line summaries:
+
+```markdown
+# Memory Index
+
+## Feedback
+- [No Mock DB](feedback_no_mock_db.md) — Integration tests must hit real database
+- [Always Run Migrations](feedback_migrations.md) — Run migrations in CI, never skip
+- [Bundle PRs for Refactors](feedback_bundle_prs.md) — One PR per refactor, not many small ones
+```
+
+**Why this works:** Claude reads `MEMORY.md` at the start of every session. Each one-liner is enough context to know when to dig deeper. The individual files have the full reasoning. The system grows with you — every mistake becomes a guardrail.
+
+**Types of memory beyond feedback:**
+- `reference_` — Where things are (tools, services, configs)
+- `project_` — Active initiatives, decisions, status
+- `user_` — Role, preferences, expertise level
+
+---
+
+### Project Finalization
+
+Most people `git commit` and call it done. This command runs a full checklist — security audit, documentation, and commit — so "done" actually means done.
+
+```markdown
+// ~/.claude/commands/save.md
+Finalize the current project directory: audit, document, and commit.
+
+## Steps
+
+### 1. Security Audit
+Scan all files that would be committed (respect .gitignore) for:
+- API keys, tokens, passwords (patterns: `key=`, `token=`, `Bearer`)
+- Hardcoded credentials or personal info
+- Private hostnames or internal URLs
+
+If issues found, fix them (replace with env vars or placeholders).
+
+### 2. Verify .gitignore
+Check that .gitignore includes at minimum:
+- `.env`, `.venv/`, `node_modules/`, `__pycache__/`
+- `.DS_Store`, `.claude/`, `*.log`
+Add any missing entries.
+
+### 3. Update README
+Create or update README.md with:
+- What it is (one paragraph)
+- Setup steps (numbered, from scratch)
+- Configuration (env vars, settings)
+- Usage (how to run, key commands)
+- Project structure (if non-trivial)
+
+### 4. Commit and Push
+- Stage all changes
+- Review staged files — confirm no secrets slipped through
+- Commit with a descriptive message
+- Push to remote if one exists
+```
+
+---
+
+### Audio Feedback Hooks
+
+Simple but transformative: play a sound when Claude finishes working or when something fails. You stop watching the screen and start listening for the beep.
+
+**Setup:**
+
+1. Put sound files somewhere accessible (e.g., `~/.claude/sounds/success.wav` and `failure.wav`)
+
+2. Add hooks to your settings:
+
+```json
+// ~/.claude/settings.json
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -f ~/.claude/sounds/.enabled && afplay ~/.claude/sounds/success.wav || true",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -f ~/.claude/sounds/.enabled && afplay ~/.claude/sounds/failure.wav || true",
+            "timeout": 5000
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+*(On Linux use `aplay`. On Windows use `powershell -c "(New-Object Media.SoundPlayer 'path').PlaySync()"`)*
+
+3. Create toggle commands:
+
+```markdown
+// ~/.claude/commands/beepon.md
+Enable notification sounds.
+Create the file `~/.claude/sounds/.enabled` (empty file).
+Confirm: "Notification sounds enabled."
+```
+
+```markdown
+// ~/.claude/commands/beepoff.md
+Disable notification sounds.
+Delete `~/.claude/sounds/.enabled` if it exists.
+Confirm: "Notification sounds disabled."
+```
+
+```markdown
+// ~/.claude/commands/beepme.md
+Execute the instruction in "$ARGUMENTS", then play the success sound when done.
+```
+
+Now `/beepon` enables sounds, `/beepoff` disables, and `/beepme deploy to staging` runs a task and beeps when done — whether or not sounds are globally enabled.
+
+---
+
+### Universal Linter
+
+A single `/lint` command that auto-detects your project type and runs the right tools. No remembering which linter goes with which project.
+
+```markdown
+// ~/.claude/commands/lint.md
+Run code quality checks on the current project directory.
+
+## Step 1 — Detect project type
+Check for:
+- `pyproject.toml` → Python project
+- `package.json` with TypeScript/ESLint config → TypeScript project
+- Both → run both
+
+## Step 2 — Run checks
+
+**Python:**
+- `ruff check .`
+- `ruff format --check .`
+- `pyright .`
+
+**TypeScript:**
+- `npx eslint src/`
+- `npx tsc --noEmit`
+
+Run ALL applicable checks. Don't stop on first failure.
+
+## Step 3 — Report
+Summarize in a table:
+
+| Check | Result | Issues |
+|-------|--------|--------|
+| ruff lint | PASS/FAIL | count |
+| pyright | PASS/FAIL | count |
+
+If there are fixable issues, offer to auto-fix
+(`ruff check --fix`, `npx eslint --fix`).
+```
+
+**Extend it:** Add Go (`golangci-lint`), Rust (`cargo clippy`), Ruby (`rubocop`), or any other toolchain you use.
+
+---
+
+### Security Hooks
+
+Catch dangerous code patterns before they ship. These hooks fire on every file edit and warn (or block) when they detect risky patterns.
+
+**What it catches:**
+- `innerHTML` assignments (XSS risk)
+- GitHub Actions workflow injection (`${{ github.event... }}` in `run:` blocks)
+- Unsafe shell command execution (command injection risks)
+- Hardcoded secrets in source code
+
+**How to set it up:**
+
+Create a hook script:
+
+```bash
+#!/bin/bash
+# ~/.claude/hooks/security-check.sh
+INPUT=$(cat)
+FILE=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty')
+[ -z "$FILE" ] && exit 0
+
+CONTENT=$(echo "$INPUT" | jq -r '.tool_input.new_string // .tool_input.content // empty')
+WARNINGS=""
+
+if echo "$CONTENT" | grep -qE 'innerHTML\s*='; then
+  WARNINGS="$WARNINGS\n- innerHTML assignment (XSS risk). Use textContent or a sanitizer."
+fi
+
+if echo "$CONTENT" | grep -qE '\$\{\{\s*github\.event'; then
+  if echo "$FILE" | grep -qE '\.github/workflows/'; then
+    WARNINGS="$WARNINGS\n- GitHub Actions expression injection risk — use intermediate env var."
+  fi
+fi
+
+if echo "$CONTENT" | grep -qiE '(api[_-]?key|secret|password|token)\s*=\s*["\x27][A-Za-z0-9+/=]{16,}'; then
+  WARNINGS="$WARNINGS\n- Possible hardcoded secret. Use environment variables instead."
+fi
+
+if [ -n "$WARNINGS" ]; then
+  echo -e "Security warnings:$WARNINGS" >&2
+  exit 0  # Warn but allow. Change to exit 2 to block.
+fi
+exit 0
+```
+
+Wire it up in settings:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/security-check.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+---
+
+### Safe Export
+
+Package a project for transport — stripping secrets, dependencies, and build artifacts automatically. Useful when moving code between machines, sending to a colleague, or preparing for a clean handoff.
+
+```markdown
+// ~/.claude/commands/export.md
+Package a project directory into a clean, safe zip. Usage: /export <path>
+
+## Steps
+
+### 1. Identify the project
+Resolve "$ARGUMENTS" to a directory path. Confirm it exists.
+
+### 2. Security scan
+Scan for sensitive data that should NOT be in the export:
+- API keys or tokens (patterns: `sk-`, `Bearer`, hardcoded key strings)
+- Passwords in source code (not in `.env.example` templates)
+- Private keys (`.pem`, `BEGIN PRIVATE KEY`)
+- `.env` files with real values
+
+**Block and warn** if secrets are found in source files.
+
+### 3. Auto-exclude
+Do not package:
+- `.env` (real secrets)
+- `.venv/`, `node_modules/` (dependencies — reinstall at destination)
+- `__pycache__/`, `*.pyc`, `dist/`
+- `.git/` (history)
+- `*.log`, `.claude/`
+
+### 4. Package
+Create a zip at `~/Desktop/export-YYYY-MM-DD.zip` (or a temp directory).
+
+### 5. Report
+- Files included/excluded
+- Security scan results
+- Zip path and size
+- Any warnings
+```
+
+---
+
+---
+
+## Part 4: Reference
+
+The basics — permission modes, shortcuts, CLAUDE.md, and how the extensibility system works. Skip if you already know this stuff.
+
+---
+
+### Permission Modes
+
+| Mode | What Claude Can Do Without Asking | When to Use |
+|------|-----------------------------------|-------------|
+| **default** | Read files only | Starting out, sensitive repos |
+| **acceptEdits** | Read AND edit files | Active development, you're watching |
+| **plan** | Read + explore, no edits | Research, complex refactors, learning a codebase |
+| **auto** | Everything (with safety checks) | Long tasks, trusted workflows |
+
+Switch with `Shift+Tab`.
+
+---
+
+### Keyboard Shortcuts
+
+| Shortcut | What It Does |
+|----------|-------------|
+| `Shift+Tab` | Cycle permission modes |
+| `Shift+Enter` or `\+Enter` | Multiline input |
+| `Ctrl+C` | Cancel current generation |
+| `Ctrl+R` | Search command history |
+| `Esc+Esc` | Rewind — undo to any earlier point |
+| `Ctrl+V` / `Cmd+V` | Paste an image (Claude has vision) |
+| `Alt+O` | Toggle fast mode (same model, faster output) |
+| `Ctrl+G` | Open your prompt in a text editor (for long prompts) |
+| `!command` | Run a shell command directly, no Claude involved |
+
+---
+
+### CLAUDE.md
+
+Persistent instructions Claude reads every session.
+
+| Scope | Location | Shared? |
+|-------|----------|---------|
+| Project | `./CLAUDE.md` or `./.claude/CLAUDE.md` | Yes (commit it) |
+| Personal | `~/.claude/CLAUDE.md` | No, just you |
+| Org-wide | System directories | Admin-managed |
+
+**What to put in:** Build commands, coding standards, architecture notes, project conventions.
+
+**Pro tips:**
+- `/init` auto-generates one from your project
+- `@path` references other files, keeps CLAUDE.md lean
+- `.claude/rules/*.md` for path-scoped rules (only load for matching files)
+
+---
+
+### Built-in Commands
+
+| Command | What It Does |
+|---------|-------------|
+| `/init` | Generate/improve CLAUDE.md for your project |
+| `/plan` | Enter plan mode (explore safely, no edits) |
+| `/compact` | Compress conversation to free context space |
+| `/cost` | See token usage and session cost |
+| `/config` | Quick settings (theme, model, fast mode) |
+| `/help` | See all available commands |
+| `/mcp` | Manage MCP server connections |
+| `/btw <question>` | Ask a side question without losing your place |
+| `!command` | Run shell command without Claude interpreting it |
+
+---
+
+### Custom Slash Commands
+
+Create `~/.claude/commands/name.md` (personal) or `.claude/commands/name.md` (project). The filename becomes the command. Use `$ARGUMENTS` to capture input.
+
+```markdown
+// ~/.claude/commands/review.md
+Review the code changes on the current branch.
+Focus on: security, error handling, and test coverage.
+If a specific file was mentioned: "$ARGUMENTS"
+```
+
+---
+
+### Skills, MCP Servers, Hooks, Subagents, CLIs
+
+Claude Code's extensibility system — five ways to add capabilities:
+
+**Skills** — Folders with a `SKILL.md` that teach Claude workflows. Auto-discovered, invocable as commands. Bundle scripts, references, and templates alongside instructions.
+
+**MCP Servers** — Connect Claude to external services (GitHub, Slack, databases, your own tools). Add with `claude mcp add`. Check with `/mcp`.
+
+**Hooks** — Shell commands that fire at lifecycle events (`PreToolUse`, `PostToolUse`, `Stop`). Configured in `.claude/settings.json`. Exit code 0 = allow, 2 = block.
+
+**Subagents** — Isolated Claude sub-instances for research, exploration, or code review. Keep your main context clean. Can use cheaper models.
+
+**CLIs** — Put scripts in a directory on your PATH and Claude can call them. Python, Bash, Node — whatever you want. Claude discovers them naturally through `Bash` tool calls. Great for deterministic operations (PDF generation, API wrappers, file conversion) where you want reliable code, not LLM-generated-each-time code. **Don't default to building an MCP for everything** — a simple CLI script is often faster to write, easier to debug, and just as effective. MCPs shine when you need stateful connections or bidirectional communication; for one-shot operations, a CLI is the right tool.
+
+---
+
+### What Justin Runs
+
+Claude Code in the terminal CLI, inside Cursor (cursor.com) — a VS Code fork built for AI. Cursor gives you an integrated terminal, file explorer, and editor in one window. Claude edits files and you see the changes instantly. No tab-switching, no copy-paste. If you're choosing an editor, start here.
+
+---
+
+### Settings & Permissions
+
+```json
+// ~/.claude/settings.json
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": ["Bash(npm test)", "Bash(git *)"],
+    "deny": ["Bash(rm -rf *)"]
+  }
+}
+```
+
+Pre-approving common commands reduces permission fatigue dramatically.
+
+---
+
+### Git Integration
+
+- Claude sees your branch, modified files, and recent commits automatically
+- Can create commits, push, open PRs
+- `Esc+Esc` rewinds to any earlier point
+- Name sessions: `claude -n "feature-x"` → later `claude --session feature-x`
+
+---
+
+### Context Management
+
+Claude has a ~200k token context window. When it fills, quality degrades.
+
+- **`/compact` early and often** — summarizes conversation, frees space
+- **CLAUDE.md persists** — reloads fresh after compaction
+- **Ask for specific sections** of large files, not the whole thing
+- **Subagents** run in their own context
+- **Skills** only load when invoked
+
+---
+
+### Common Workflows
+
+| Task | How |
+|------|-----|
+| Bug fix | Paste the error → Claude investigates → fixes → runs tests → commits |
+| New feature | `/plan` → Claude researches → writes plan → you approve → implements |
+| Code review | "Review changes on this branch" → Claude checks logic, security, tests |
+| Refactor | Plan mode → approve approach → Claude implements across files |
+| Learn a codebase | "Explain how auth works in this project" (plan mode) |
+
+---
+
+### Prompting Tips
+
+- **Be specific:** "Add input validation to the `/users` POST endpoint" beats "make the API better"
+- **Give context:** Paste error messages, test output, stack traces
+- **Reference files:** `@src/auth/README.md` points Claude at specific files
+- **Start risky work in plan mode**, then switch to editing
+- **Course-correct freely:** "Stop — that's not what I meant" or `Esc+Esc` to rewind
+
+---
+
+### What Most People Wish They Knew Sooner
+
+1. **`/init` is the most important first step** — generates CLAUDE.md with your project's commands
+2. **`Shift+Tab` is your best friend** — quickly switch between plan/edit/auto modes
+3. **`/compact` early and often** — don't wait for context to fill up
+4. **CLAUDE.md compounds** — every convention saves time in every future session
+5. **Plan mode for anything risky** — exploring safely is free
+6. **Custom commands are trivially easy** — one markdown file = one command
+7. **Name your sessions** — `claude -n "feature"` makes resuming seamless
+8. **`Esc+Esc` is undo** — rewind conversation and git state to any earlier point
+9. **Pre-approve common commands** — `"allow": ["Bash(npm test)"]` eliminates friction
+10. **Subagents keep things clean** — delegate research so your context stays focused
+
+---
+
+*Generated by `/friend`. Share it with anyone getting started with Claude Code.*

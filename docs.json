@@ -1,0 +1,7 @@
+{
+  "name": "Claude Code Welcome Package",
+  "description": "Getting started guide and power-user patterns for Claude Code",
+  "theme": {
+    "defaultTheme": "dark"
+  }
+}
